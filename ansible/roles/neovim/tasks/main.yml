@@ -10,14 +10,16 @@
     state: present
   when: neovim_installed is failed
 
-- name: Ensure Neovim config directory exists
+# Only ensure the parent exists: creating ~/.config/nvim as a real directory
+# here would block the symlink below.
+- name: Ensure ~/.config exists
   file:
-    path: ~/.config/nvim
+    path: ~/.config
     state: directory
 
 - name: Symlink Neovim config files
   file:
-    src: ~/.dotfiles/nvim/
+    src: ~/.dotfiles/nvim
     dest: ~/.config/nvim
     state: link
     force: true

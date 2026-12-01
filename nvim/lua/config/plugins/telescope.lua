@@ -2,7 +2,7 @@
 return {
   "nvim-telescope/telescope.nvim",
   event = "VimEnter",
-  branch = "0.1.x",
+  branch = "master",
   dependencies = {
     "folke/todo-comments.nvim",
     "nvim-lua/plenary.nvim",
