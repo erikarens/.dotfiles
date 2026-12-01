@@ -16,6 +16,7 @@
     - dotfiles
     - ssh
     - tmux
+    - herdr
     - neovim
     - ripgrep
     - autojump

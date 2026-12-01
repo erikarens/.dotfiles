@@ -1,0 +1,25 @@
+---
+- name: Check if herdr is installed
+  command: herdr --version
+  register: herdr_installed
+  ignore_errors: yes
+
+- name: Install herdr
+  homebrew:
+    name: herdr
+    state: present
+  when: herdr_installed is failed
+
+# Only the config file is linked: ~/.config/herdr also holds runtime
+# sockets, logs and session snapshots that must not land in the repo.
+- name: Ensure herdr config directory exists
+  file:
+    path: ~/.config/herdr
+    state: directory
+
+- name: Symlink herdr config.toml
+  file:
+    src: ~/.dotfiles/herdr/config.toml
+    dest: ~/.config/herdr/config.toml
+    state: link
+    force: true

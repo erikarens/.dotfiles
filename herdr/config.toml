@@ -1,0 +1,51 @@
+onboarding = false
+
+# tmux-like keybindings (mirrors ~/.tmux.conf)
+[keys]
+prefix = "ctrl+a"
+
+# splits: | side-by-side, - stacked
+# NOTE: on a German layout | is typed with Option+7 (⌥7). If prefix+| does
+# nothing, the terminal is not sending a plain "|" — rebind to another key.
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# reload config on r; resize mode moves to shift+r
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+
+# prefix+hjkl resizes (tmux: bind -r h/j/k/l resize-pane)
+resize_pane_left = "prefix+h"
+resize_pane_down = "prefix+j"
+resize_pane_up = "prefix+k"
+resize_pane_right = "prefix+l"
+
+# ctrl+hjkl moves focus without prefix (vim-tmux-navigator style)
+# NOTE: unlike vim-tmux-navigator, herdr has no Neovim integration. These keys
+# are always captured by herdr, so Neovim split navigation via ctrl+hjkl no
+# longer works inside herdr. Alternative: use prefix+hjkl for focus and move
+# resize to resize_mode only.
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"
+
+# zoom on m
+zoom = "prefix+m"
+
+# stock tmux habits
+detach = "prefix+d"
+rename_tab = "prefix+,"
+close_tab = "prefix+&"
+
+# Navigate mode: j/k move between workspaces (default was up/down arrows).
+# Pane up/down in navigate mode swap onto the arrows, since j/k are taken here.
+# Pane focus outside navigate mode is still ctrl+hjkl.
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "up"
+navigate_pane_down = "down"
+
+[experimental]
+# keep pane contents across server restarts (like tmux-resurrect capture-pane-contents)
+pane_history = true

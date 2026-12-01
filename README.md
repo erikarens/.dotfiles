@@ -10,7 +10,7 @@ All configuration files are added to the machine with symlinks so that every cha
 
 ## Features
 
-- Automated setup for essential tools like Git, Zsh, iTerm2, Autojump, NeoVim, Tmux and Visual Studio Code using Ansible.
+- Automated setup for essential tools like Git, Zsh, iTerm2, Autojump, NeoVim, Tmux, Herdr and Visual Studio Code using Ansible.
 - Secure management of SSH keys using Ansible Vault.
 - Synchronization of configurations like `.zshrc` and `settings.json` for VSCode via symlinks.
 
