@@ -46,6 +46,23 @@ navigate_workspace_down = "j"
 navigate_pane_up = "up"
 navigate_pane_down = "down"
 
+# prefix+a: new tab in the focused workspace with Claude Code started as a
+# herdr agent. Script lives next to this config in ~/.dotfiles/herdr.
+[[keys.command]]
+key = "prefix+a"
+type = "shell"
+command = "~/.dotfiles/herdr/new-agent-tab.sh"
+
 [experimental]
 # keep pane contents across server restarts (like tmux-resurrect capture-pane-contents)
 pane_history = true
+
+[ui.toast]
+delivery = "system"
+
+[ui]
+status_indicators = "symbols"
+
+[theme]
+name = "terminal"
+auto_switch = false
