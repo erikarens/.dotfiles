@@ -21,14 +21,12 @@ resize_pane_up = "prefix+k"
 resize_pane_right = "prefix+l"
 
 # ctrl+hjkl moves focus without prefix (vim-tmux-navigator style)
-# NOTE: unlike vim-tmux-navigator, herdr has no Neovim integration. These keys
-# are always captured by herdr, so Neovim split navigation via ctrl+hjkl no
-# longer works inside herdr. Alternative: use prefix+hjkl for focus and move
-# resize to resize_mode only.
-focus_pane_left = "ctrl+h"
-focus_pane_down = "ctrl+j"
-focus_pane_up = "ctrl+k"
-focus_pane_right = "ctrl+l"
+# Plain herdr focus stays on prefix+arrows as a fallback; ctrl+hjkl is handled
+# by navigate.sh below (vim-tmux-navigator style, aware of Neovim splits).
+focus_pane_left = "prefix+left"
+focus_pane_down = "prefix+down"
+focus_pane_up = "prefix+up"
+focus_pane_right = "prefix+right"
 
 # zoom on m
 zoom = "prefix+m"
@@ -52,6 +50,28 @@ navigate_pane_down = "down"
 key = "prefix+a"
 type = "shell"
 command = "~/.dotfiles/herdr/new-agent-tab.sh"
+
+# ctrl+hjkl: move between herdr panes, or between Neovim splits when the
+# focused pane runs nvim (Neovim hands off to herdr at its edge).
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "~/.dotfiles/herdr/navigate.sh left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "~/.dotfiles/herdr/navigate.sh down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "~/.dotfiles/herdr/navigate.sh up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "~/.dotfiles/herdr/navigate.sh right"
 
 [experimental]
 # keep pane contents across server restarts (like tmux-resurrect capture-pane-contents)
