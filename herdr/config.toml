@@ -66,3 +66,8 @@ status_indicators = "symbols"
 [theme]
 name = "terminal"
 auto_switch = false
+
+# Name Claude agents in the sidebar after their task: Claude Code writes its
+# session name into the terminal title; "_stripped" drops the spinner glyph.
+[ui.sidebar.agents.rows_by_agent]
+claude = [["state_icon", "machine", "workspace", "tab"], ["terminal_title_stripped"]]
